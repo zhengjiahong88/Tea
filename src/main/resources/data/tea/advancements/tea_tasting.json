@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "item": "tea:black_tea"
+    },
+    "title": {
+      "translate": "advancement.tea.tea_tasting.title"
+    },
+    "description": {
+      "translate": "advancement.tea.tea_tasting.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/farmland.png"
+  },
+  "criteria": {
+    "black_tea": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["tea:black_tea"]
+        }
+      }
+    },
+    "green_tea": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["tea:green_tea"]
+        }
+      }
+    },
+    "oolong_tea": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["tea:oolong_tea"]
+        }
+      }
+    }
+  },
+  "requirements": [
+    ["black_tea", "green_tea", "oolong_tea"]
+  ]
+}
+

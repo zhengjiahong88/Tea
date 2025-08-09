@@ -1,0 +1,14 @@
+{
+  "tea_pouring": {
+    "sounds": [
+      "tea:tea_pouring"
+    ],
+    "subtitle": "subtitles.tea.tea_pouring"
+  },
+  "hot_kettle_take": {
+    "sounds": [
+      "tea:hot_kettle_take"
+    ],
+    "subtitle": "subtitles.tea.hot_kettle_take"
+  }
+}

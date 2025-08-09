@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "tea:black_tea_leaves"
+    },
+    "title": {
+      "translate": "advancement.tea.root.title"
+    },
+    "description": {
+      "translate": "advancement.tea.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/farmland.png"
+  },
+  "criteria": {
+    "black_tea_leaves": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["tea:black_tea_leaves"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["black_tea_leaves"]
+  ]
+}
+

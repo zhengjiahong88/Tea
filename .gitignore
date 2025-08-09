@@ -1,0 +1,37 @@
+# Gradle files
+.gradle/
+build/
+out/
+classes/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Minecraft development
+run/
+logs/
+
+# Java
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# Python scripts (temporary)
+*.py
+
+# Windows
+desktop.ini
