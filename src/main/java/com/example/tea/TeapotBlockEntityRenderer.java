@@ -13,7 +13,7 @@ public class TeapotBlockEntityRenderer implements BlockEntityRenderer<TeapotBloc
     
     private final TeapotBlockModel model;
     // 測試用內建材質
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/block/stone");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("tea", "textures/entity/teapot.png");
     
     public TeapotBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         System.out.println("Creating TeapotBlockEntityRenderer - TEXTURE path: " + TEXTURE);

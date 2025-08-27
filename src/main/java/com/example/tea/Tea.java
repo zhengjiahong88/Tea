@@ -20,6 +20,7 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,6 +28,9 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraftforge.event.village.VillagerTradesEvent;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 
 import java.util.List;
@@ -48,14 +52,19 @@ public class Tea
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     // Create a Deferred Register to hold BlockEntityTypes which will all be registered under the "tea" namespace
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
+    
+    // Create a Deferred Register to hold MobEffects which will all be registered under the "tea" namespace
+    public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, MODID);
 
     public static final RegistryObject<Item> BLACK_TEA_LEAVES = ITEMS.register("black_tea_leaves", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GREEN_TEA_LEAVES = ITEMS.register("green_tea_leaves", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> OOLONG_TEA_LEAVES = ITEMS.register("oolong_tea_leaves", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FLOWER_TEA_LEAVES = ITEMS.register("flower_tea_leaves", FlowerTeaLeaves::new);
 
     public static final RegistryObject<Item> BLACK_TEA = ITEMS.register("black_tea", BlackTeaDrinkItem::new);
     public static final RegistryObject<Item> GREEN_TEA = ITEMS.register("green_tea", GreenTeaDrinkItem::new);
     public static final RegistryObject<Item> OOLONG_TEA = ITEMS.register("oolong_tea", OolongTeaDrinkItem::new);
+    public static final RegistryObject<Item> FLOWER_TEA = ITEMS.register("flower_tea", FlowerTeaDrinkItem::new);
 
     // 燒水壺系列
     public static final RegistryObject<Item> KETTLE = ITEMS.register("kettle", KettleItem::new);
@@ -69,10 +78,13 @@ public class Tea
     // 茶壺方塊實體
     public static final RegistryObject<BlockEntityType<TeapotBlockEntity>> TEAPOT_BLOCK_ENTITY = BLOCK_ENTITIES.register("teapot", 
         () -> BlockEntityType.Builder.of(TeapotBlockEntity::new, TEAPOT.get()).build(null));
+    
+    // 花茶效果
+    public static final RegistryObject<MobEffect> FLOWER_TEA_EFFECT = MOB_EFFECTS.register("flower_tea_effect", () -> FlowerTeaEffect.INSTANCE);
 
-    public Tea(FMLJavaModLoadingContext context)
+    public Tea()
     {
-        IEventBus modEventBus = context.getModEventBus();
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
@@ -85,6 +97,8 @@ public class Tea
         CREATIVE_MODE_TABS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so block entities get registered
         BLOCK_ENTITIES.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so mob effects get registered
+        MOB_EFFECTS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so sound events get registered
         TeaSounds.SOUND_EVENTS.register(modEventBus);
 
@@ -95,7 +109,7 @@ public class Tea
         modEventBus.addListener(this::addCreative);
 
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
-        context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)
@@ -115,6 +129,7 @@ public class Tea
             net.minecraftforge.common.brewing.BrewingRecipeRegistry.addRecipe(new BlackTeaBrewingRecipe());
             net.minecraftforge.common.brewing.BrewingRecipeRegistry.addRecipe(new GreenTeaBrewingRecipe());
             net.minecraftforge.common.brewing.BrewingRecipeRegistry.addRecipe(new OolongTeaBrewingRecipe());
+            net.minecraftforge.common.brewing.BrewingRecipeRegistry.addRecipe(new FlowerTeaBrewingRecipe());
         });
     }
 

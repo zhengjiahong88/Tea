@@ -7,8 +7,10 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -37,6 +39,51 @@ public class TeapotBlock extends Block implements EntityBlock {
     }
     
     @Override
+    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+        // 檢查茶壺下方是否有方塊支撐
+        BlockPos belowPos = pos.below();
+        BlockState belowState = level.getBlockState(belowPos);
+        return belowState.isSolidRender(level, belowPos);
+    }
+    
+    @Override
+    public @NotNull BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+        BlockPos pos = context.getClickedPos();
+        Level level = context.getLevel();
+        
+        // 檢查放置位置下方是否有方塊支撐
+        if (!canSurvive(level.getBlockState(pos), level, pos)) {
+            return null; // 返回 null 表示無法放置
+        }
+        
+        return this.defaultBlockState();
+    }
+    
+    @Override
+    public void neighborChanged(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, 
+                              @NotNull Block neighborBlock, @NotNull BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        
+        // 檢查下方方塊是否被破壞
+        if (neighborPos.equals(pos.below())) {
+            if (!canSurvive(state, level, pos)) {
+                // 如果下方方塊被破壞，茶壺也會被破壞
+                // 先掉落茶壺物品，再破壞方塊
+                level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
+                    level, 
+                    pos.getX() + 0.5, 
+                    pos.getY() + 0.5, 
+                    pos.getZ() + 0.5, 
+                    new net.minecraft.world.item.ItemStack(Tea.TEAPOT_ITEM.get())
+                ));
+                
+                // 然後破壞茶壺方塊
+                level.destroyBlock(pos, false);
+            }
+        }
+    }
+    
+    @Override
     public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof TeapotBlockEntity teapotEntity) {
@@ -49,6 +96,25 @@ public class TeapotBlock extends Block implements EntityBlock {
                         if (!player.getAbilities().instabuild) {
                             itemStack.shrink(1);
                         }
+                        
+                        // 全服廣播添加茶葉的訊息
+                        String teaType = "茶葉";
+                        if (itemStack.is(Tea.BLACK_TEA_LEAVES.get())) {
+                            teaType = "紅茶葉";
+                        } else if (itemStack.is(Tea.GREEN_TEA_LEAVES.get())) {
+                            teaType = "綠茶葉";
+                        } else if (itemStack.is(Tea.OOLONG_TEA_LEAVES.get())) {
+                            teaType = "烏龍茶葉";
+                        } else if (itemStack.is(Tea.FLOWER_TEA_LEAVES.get())) {
+                            teaType = "花茶葉";
+                        }
+                        
+                        // 使用 tellraw 風格的格式，讓訊息看起來像系統訊息
+                        net.minecraft.network.chat.Component message = net.minecraft.network.chat.Component.literal(
+                            "[" + player.getName().getString() + "] 在茶壺中加入了 " + teaType
+                        );
+                        level.getServer().getPlayerList().broadcastSystemMessage(message, false);
+                        
                         return InteractionResult.SUCCESS;
                     }
                 }
@@ -73,10 +139,15 @@ public class TeapotBlock extends Block implements EntityBlock {
                                 }
                             }
                             
-                            // 在聊天室顯示三行訊息
-                            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("沸"));
-                            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("再加入boiling water"));
-                            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("像這樣多多的boiling water哎滿了"));
+                            // 全服廣播訊息，讓所有玩家都能看到
+                            net.minecraft.network.chat.Component message1 = net.minecraft.network.chat.Component.literal("[" + player.getName().getString() + "] 沸");
+                            net.minecraft.network.chat.Component message2 = net.minecraft.network.chat.Component.literal("[" + player.getName().getString() + "] 再加入boiling water");
+                            net.minecraft.network.chat.Component message3 = net.minecraft.network.chat.Component.literal("[" + player.getName().getString() + "] 像這樣多多的boiling water哎滿了");
+                            
+                            // 使用 tellraw 風格的格式，讓所有玩家都能看到
+                            level.getServer().getPlayerList().broadcastSystemMessage(message1, false);
+                            level.getServer().getPlayerList().broadcastSystemMessage(message2, false);
+                            level.getServer().getPlayerList().broadcastSystemMessage(message3, false);
                             
                             // 播放音效給所有附近的玩家（包括操作者）
                             level.playSound(null, pos, TeaSounds.TEA_POURING.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -97,6 +168,25 @@ public class TeapotBlock extends Block implements EntityBlock {
                             itemStack.shrink(1);
                         }
                         player.addItem(teaStack);
+                        
+                        // 全服廣播提取茶的訊息
+                        String teaType = "茶";
+                        if (teaStack.is(Tea.BLACK_TEA.get())) {
+                            teaType = "紅茶";
+                        } else if (teaStack.is(Tea.GREEN_TEA.get())) {
+                            teaType = "綠茶";
+                        } else if (teaStack.is(Tea.OOLONG_TEA.get())) {
+                            teaType = "烏龍茶";
+                        } else if (teaStack.is(Tea.FLOWER_TEA.get())) {
+                            teaType = "花茶";
+                        }
+                        
+                        // 使用 tellraw 風格的格式，讓訊息看起來像系統訊息
+                        net.minecraft.network.chat.Component message = net.minecraft.network.chat.Component.literal(
+                            "[" + player.getName().getString() + "] 從茶壺中提取了 " + teaType
+                        );
+                        level.getServer().getPlayerList().broadcastSystemMessage(message, false);
+                        
                         return InteractionResult.SUCCESS;
                     }
                 }
@@ -110,7 +200,8 @@ public class TeapotBlock extends Block implements EntityBlock {
     private boolean isTeaLeaves(ItemStack stack) {
         return stack.is(Tea.BLACK_TEA_LEAVES.get()) || 
                stack.is(Tea.GREEN_TEA_LEAVES.get()) || 
-               stack.is(Tea.OOLONG_TEA_LEAVES.get());
+               stack.is(Tea.OOLONG_TEA_LEAVES.get()) ||
+               stack.is(Tea.FLOWER_TEA_LEAVES.get());
     }
     
     @Nullable

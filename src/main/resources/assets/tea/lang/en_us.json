@@ -5,6 +5,8 @@
   "item.tea.green_tea.effect.empty": "Green Tea",
   "item.tea.oolong_tea_leaves": "Oolong Tea Leaves",
   "item.tea.oolong_tea.effect.empty": "Oolong Tea",
+  "item.tea.flower_tea_leaves": "Flower Tea Leaves",
+  "item.tea.flower_tea.effect.empty": "Flower Tea",
   "item.tea.kettle": "Kettle",
   "item.tea.cold_kettle": "Kettle (Cold Water)",
   "item.tea.hot_kettle": "Kettle (Boiling Water)",
@@ -25,5 +27,8 @@
   "advancement.tea.tea_tasting.title": "Tea Tasting",
   "advancement.tea.tea_tasting.description": "Taste three different types of tea: black tea, green tea, and oolong tea",
   "advancement.tea.test.title": "Test Advancement",
-  "advancement.tea.test.description": "This is a test advancement"
+  "advancement.tea.test.description": "This is a test advancement",
+  "advancement.tea.flower_tea_master.title": "Flower Tea Master",
+  "advancement.tea.flower_tea_master.description": "Drink flower tea and experience its protective effects",
+  "effect.tea.flower_tea_effect": "Flower Tea Protection"
 }

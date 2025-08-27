@@ -67,6 +67,8 @@ public class TeapotBlockEntity extends BlockEntity {
                 result = new ItemStack(Tea.GREEN_TEA.get());
             } else if (teaLeavesStack.is(Tea.OOLONG_TEA_LEAVES.get())) {
                 result = new ItemStack(Tea.OOLONG_TEA.get());
+            } else if (teaLeavesStack.is(Tea.FLOWER_TEA_LEAVES.get())) {
+                result = new ItemStack(Tea.FLOWER_TEA.get());
             }
             
             // 如果茶葉已經用了3次，清除茶葉

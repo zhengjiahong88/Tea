@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "nbt": "{Potion:\"minecraft:water\"}"
+  },
+  "ingredient": {
+    "item": "tea:flower_tea_leaves"
+  },
+  "output": {
+    "item": "tea:flower_tea"
+  }
+}

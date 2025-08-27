@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "tea:flower_tea"
+    },
+    "title": {
+      "translate": "advancement.tea.flower_tea_master.title"
+    },
+    "description": {
+      "translate": "advancement.tea.flower_tea_master.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "flower_tea": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["tea:flower_tea"]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flower_tea"
+    ]
+  ],
+  "parent": "tea:tea_tasting"
+}

@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
 public class TeapotBlockModel extends Model {
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("tea", "teapot"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("tea", "teapot"), "main");
     private final ModelPart body;
     private final ModelPart spout;
     private final ModelPart handle;
@@ -39,7 +39,7 @@ public class TeapotBlockModel extends Model {
                 .texOffs(3, 0).addBox(2.0F, -1.5F, 0.0F, 0.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
                 .texOffs(3, 0).addBox(1.0F, -0.5F, 0.0F, 1.0F, 0.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        return LayerDefinition.create(meshdefinition, 16, 16);
+        return LayerDefinition.create(meshdefinition, 16, 8);
     }
 
     @Override

@@ -5,6 +5,8 @@
   "item.tea.green_tea.effect.empty": "綠茶",
   "item.tea.oolong_tea_leaves": "烏龍茶葉",
   "item.tea.oolong_tea.effect.empty": "烏龍茶",
+  "item.tea.flower_tea_leaves": "花茶葉",
+  "item.tea.flower_tea.effect.empty": "花茶",
   "item.tea.kettle": "燒水壺",
   "item.tea.cold_kettle": "燒水壺（冷水）",
   "item.tea.hot_kettle": "燒水壺（沸水）",
@@ -25,5 +27,8 @@
   "advancement.tea.tea_tasting.title": "品茶",
   "advancement.tea.tea_tasting.description": "品嚐過三種不同的茶：紅茶、綠茶和烏龍茶",
   "advancement.tea.test.title": "測試進度",
-  "advancement.tea.test.description": "這是一個測試進度"
+  "advancement.tea.test.description": "這是一個測試進度",
+  "advancement.tea.flower_tea_master.title": "花茶大師",
+  "advancement.tea.flower_tea_master.description": "飲用花茶並體驗其保護效果",
+  "effect.tea.flower_tea_effect": "花茶保護"
 } 
